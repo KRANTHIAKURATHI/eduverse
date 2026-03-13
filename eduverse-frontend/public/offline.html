@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduVerse — Offline</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0A0E1A; color: #E8EDF5;
+      font-family: 'Nunito', sans-serif;
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 24px;
+    }
+    .icon { font-size: 80px; margin-bottom: 24px; animation: float 3s ease-in-out infinite; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    h1 { font-size: 28px; margin-bottom: 12px; }
+    p  { color: #6B7A99; font-size: 16px; line-height: 1.6; max-width: 340px; margin: 0 auto 24px; }
+    .badge { background: rgba(108,99,255,.2); border: 1px solid rgba(108,99,255,.4);
+             color: #a89ff5; border-radius: 20px; padding: 6px 18px; font-size: 14px; font-weight: 700; }
+    button { margin-top: 20px; background: linear-gradient(135deg,#6C63FF,#9D50BB);
+             color: #fff; border: none; border-radius: 12px; padding: 12px 28px;
+             font-size: 15px; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div>
+    <div class="icon">📡</div>
+    <h1>You're Offline</h1>
+    <p>No internet connection right now. Your progress is saved locally and will sync automatically when you reconnect.</p>
+    <div class="badge">🔒 Your data is safe</div><br/>
+    <button onclick="window.location.reload()">Try Again</button>
+  </div>
+</body>
+</html>
