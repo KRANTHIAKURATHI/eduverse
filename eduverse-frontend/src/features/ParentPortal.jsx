@@ -152,7 +152,7 @@ export function ParentHome({ setPage }) {
     setSmsLog(newLog);
     localStorage.setItem(`ev_sms_${parent.id}`, JSON.stringify(newLog));
     // In production: call SMS API (Twilio/MSG91) here
-    alert("📱 SMS Simulation:\nTo: " + parent.phone + "\nMessage: " + message);
+    console.log("📱 SMS Simulation:\nTo: " + parent.phone + "\nMessage: " + message);
   }
 
   function logout() {
