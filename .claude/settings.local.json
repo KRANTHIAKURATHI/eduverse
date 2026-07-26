@@ -1,9 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(node --check index.js)",
-      "Bash(node --check App.jsx)",
-      "Bash(npm run:*)"
-    ]
-  }
-}
