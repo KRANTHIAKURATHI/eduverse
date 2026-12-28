@@ -13,6 +13,38 @@ EduVerse is an offline-friendly learning platform for students, teachers, and sc
 
 > The frontend currently uses browser `localStorage` for its app data. The backend is a separate API and is not automatically connected to the frontend.
 
+## Intended offline-first architecture
+
+The following diagram shows the target field setup: student and teacher devices exchange quizzes and answers over a local LoRa radio link, so learning can continue without internet. The teacher dashboard stores data in a local PostgreSQL database and can synchronize with a cloud database when connectivity is available.
+
+```mermaid
+flowchart TD
+    ST["Student tablet<br/>Preloaded videos, PDFs, lessons<br/>Offline PWA"]
+    IDB[("IndexedDB<br/>Quiz answers and learning progress")]
+    SR["Student ESP32 + LoRa<br/>Receives quizzes and transmits answers"]
+    RADIO["Two-way LoRa radio communication<br/>No internet required"]
+    TR["Teacher ESP32 + LoRa<br/>Broadcasts quizzes and receives student answers"]
+    TD["Teacher dashboard<br/>Node.js + Express + local PostgreSQL database"]
+    CLOUD[("Cloud database<br/>Optional synchronization when internet is available")]
+
+    ST <--> IDB
+    ST <--> SR
+    SR <--> RADIO
+    RADIO <--> TR
+    TR <--> TD
+    TD --> CLOUD
+```
+
+### Example learning flow
+
+1. A teacher creates a quiz in the dashboard. The dashboard saves it to the local database and sends it to the teacher's ESP32/LoRa device.
+2. The teacher's device broadcasts the quiz over LoRa. A student's ESP32 receives it and passes it to the student's tablet.
+3. The student completes the quiz offline. The tablet saves answers and progress in IndexedDB, then sends the answers back through the student device and LoRa.
+4. The teacher's device forwards received answers to the dashboard, which records the results in its local database.
+5. When internet access becomes available, the dashboard can synchronize local records with the cloud database.
+
+This is the intended device architecture; the current repository contains the web app and HTTP/WebSocket backend, but does not include ESP32 firmware or a cloud-database synchronization implementation. The web app currently uses `localStorage`, rather than the IndexedDB store shown above.
+
 ## Repository layout
 
 ```text
